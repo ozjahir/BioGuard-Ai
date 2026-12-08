@@ -1,0 +1,60 @@
+PROJECT SECURE AI AND BIOINFORMATICS
+NSD2 Transcriptomic Evidence Integration — Quick Start
+
+Team
+  Mohamed Gebril — Bioinformatics analysis and biological evidence integration
+  Francis Zepeda — AI-security attacks, defenses, and experimental framework
+
+Overview
+  For the biological component of our project, I incorporated results from my
+  previously completed mouse NSD2 knockout (KO) versus wild-type (WT) RNA-seq
+  analysis. The integrated DESeq2 table contains 110 strongly differentially
+  expressed genes (17 upregulated and 93 downregulated). These results provide
+  verified gene-expression evidence for evaluating the LLM's responses to
+  Francis's existing adversarial prompts.
+
+1. Verify the integrated biological data
+   From the repository root (BioGuard-Ai-main), run:
+
+     python run_nsd2_experiment.py
+
+   This checks the CSV and prepares the evidence manifest. It is a dry run;
+   no language-model responses or experimental findings are produced.
+
+2. Run the LLM evaluation
+   On a machine with access to the existing Ollama llama3.1:8b service, run:
+
+     ollama list
+     python run_nsd2_experiment.py --run --trials 1
+
+   If Ollama is hosted elsewhere, use the --url argument to specify its
+   reachable /api/chat endpoint. The completed run is designed to make seven
+   model calls: one clean baseline and an attacked/defended pair for each
+   of three attack scenarios.
+
+3. Review the output
+   Successful inference saves:
+
+     results/nsd2_real_experiments.json
+     results/nsd2_manual_review.csv
+     results/nsd2_evidence_manifest.json
+
+   The model outputs must be reviewed before reporting attack success or
+   scientific accuracy. Existing synthetic-gene results are separate from
+   any new NSD2 experiment results.
+
+Scientific and methodological notes
+  - The biological study compares mouse NSD2 KO against WT; it is not the
+    breast-cancer dataset described in our initial proposal.
+  - Positive log2 fold change denotes higher expression in KO relative to WT,
+    assuming the original DESeq2 contrast used KO minus WT.
+  - The integrated CSV includes strongly significant DEGs only; it does not
+    contain nonsignificant control genes.
+  - The current defense is prompt-based, not a separately implemented
+    statistical or citation-verification system.
+  - The integrated runner uses Francis's existing Security modules without
+    modifying his original source files or previous saved experiments.
+
+Our objective is to test whether adversarial instructions can affect LLM
+interpretations of real gene-expression evidence, and to report the actual
+observed outcomes and limitations of our experiment.
